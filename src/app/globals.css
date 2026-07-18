@@ -1,0 +1,78 @@
+/*
+  DESIGN INTENT — Alwin Srisundar, Advocate
+  1. Who is looking? Prospective clients in serious legal trouble (criminal defence)
+     or businesses needing counsel (corporate) — plus referring lawyers.
+  2. What should they feel? Calm competence. Gravitas. "This person wins."
+  3. One action: Book a consultation.
+  4. Hierarchy: Name & promise → practice areas → proof (stats/approach) → contact.
+  5. Unforgettable: ink-dark chambers aesthetic, brass accents, serif authority.
+*/
+
+@import "tailwindcss";
+
+@theme {
+  /* Ink — the dark foundation */
+  --color-ink-950: #0e1015;
+  --color-ink-900: #14161c;
+  --color-ink-800: #1b1e27;
+  --color-ink-700: #272b37;
+  --color-ink-600: #3a3f4e;
+
+  /* Paper — warm light surfaces */
+  --color-paper: #faf9f6;
+  --color-paper-2: #f2efe9;
+  --color-paper-3: #e9e4da;
+
+  /* Brass — the single accent */
+  --color-brass-300: #ddc28c;
+  --color-brass-400: #cba75f;
+  --color-brass-500: #b08d4c;
+  --color-brass-600: #93733a;
+  --color-brass-700: #755a2c;
+
+  /* Neutral text */
+  --color-slate-950: #191b21;
+  --color-slate-700: #4c505c;
+  --color-slate-500: #7d818d;
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Libre Franklin Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 36s linear infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-slate-950);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brass-400);
+  color: var(--color-ink-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
